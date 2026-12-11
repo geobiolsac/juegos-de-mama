@@ -27,7 +27,7 @@ body[data-theme="contraste"]{--bg:#000;--blob1:#000;--blob2:#000;--card:#0B0B0B;
 body[data-font="clasica"]{--font:Verdana,"DejaVu Sans",sans-serif}
 body[data-font="moderna"]{--font:Ubuntu,"Noto Sans","Segoe UI",sans-serif}
 body[data-font="serifa"]{--font:Georgia,"DejaVu Serif","Noto Serif",serif}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%;overflow-x:hidden;overflow-x:clip;max-width:100%}
 body{background:radial-gradient(900px 520px at -8% -12%,var(--blob1),transparent 62%),radial-gradient(800px 520px at 112% 8%,var(--blob2),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font);line-height:1.38;-webkit-tap-highlight-color:transparent;user-select:none}
 input,select{font:inherit}
 h1,h2,h3{margin:.2em 0 .4em;font-family:var(--head);font-weight:900;letter-spacing:-.01em}
@@ -227,9 +227,9 @@ body[data-theme="contraste"] .tile{background:#444}
 .mentalbox small{color:var(--soft);font-size:.85rem;font-weight:700}.mentalbox b{font-size:2rem;font-family:var(--head)}
 .up{color:var(--ok);font-weight:800}.dn{color:var(--bad);font-weight:800}.eq{color:var(--soft);font-weight:700}
 .escala{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}.escala span{color:#fff;border-radius:10px;padding:.2em .6em;font-size:.85rem;font-weight:700}
-.listbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.listbox{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:1000px}
 .paper{background:#FFFDF3;color:#333;border-radius:12px;padding:16px 34px;font-size:1.35rem;font-weight:700;box-shadow:0 6px 14px rgba(0,0,0,.15);columns:2;column-gap:44px;min-width:380px;border-top:10px solid #E4572E}
-.wgrid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;max-width:1000px}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:1000px}
 .wbtn{font-size:1.1rem;padding:.6em .5em}.wbtn:disabled{opacity:1}.wbtn.miss{outline:4px dashed var(--ok)}
 .askobj{font-size:3.6rem;min-height:1.15em;line-height:1}
 .shelf{display:grid;gap:10px;background:#8B5A3C;padding:14px;border-radius:18px;width:min(58vh,80vw)}
@@ -290,34 +290,7 @@ body[data-theme="contraste"] .tile{background:#444}
 .avopt{font-size:1.7rem;border:3px solid transparent;background:var(--bg);border-radius:14px;aspect-ratio:1;cursor:pointer;padding:0}.avopt.sel{border-color:var(--acc);background:var(--card)}
 .colopt{width:2.4rem;height:2.4rem;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}.colopt.sel{box-shadow:0 0 0 4px var(--ink)}
 button{touch-action:manipulation}
-/* celular y tablet */
-.play{height:100dvh}
-@media (max-width:900px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .abar{grid-template-columns:1fr;gap:4px}
- .wrap{padding:12px 14px 40px}
-}
-@media (max-width:700px){
- .hname{display:none}
- .hud{margin:6px 6px 4px;padding:6px 8px}.hud-r{gap:6px}.hud .chip{padding:.25em .6em}
- .stage{margin:6px;padding:6px;gap:12px}
- .rain{flex-direction:column}.side{width:100%;flex-direction:row;align-items:center}.side .lives{min-width:3.5em}.numpad{flex:1;grid-template-columns:repeat(6,1fr);gap:6px}.npdisp{grid-column:1/-1}.np{font-size:1.2rem;padding:.3em 0}
- .vs{flex-wrap:wrap;justify-content:center;gap:12px}.expr{font-size:1.8rem}
- .word{font-size:2.6rem;padding:.25em .5em}.wordm{font-size:2.2rem}
- .wgrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));width:100%}
- .srow{flex-wrap:wrap;justify-content:center;row-gap:14px;padding:16px 10px}.sslot{font-size:1.4rem;margin:0 8px}.sslot:not(:first-child)::before{width:16px}
- .rotrow{gap:16px}.rotbox{width:min(34vh,42vw)}
- .ptitle{font-size:1.8rem}.pav{width:5rem;height:5rem;font-size:2.7rem}.pgrid{gap:16px}
- .avgrid{grid-template-columns:repeat(5,1fr)}
- .yn{gap:14px}.yn .btn{min-width:5.5em;font-size:1.25rem}
- .opt{min-width:5em;font-size:1.15rem}.opt.huge{font-size:1.4rem;min-width:6em}
- .bin{min-width:7em;font-size:1.05rem}
- .hero{padding:18px}.hero .btn{width:100%}
- .menu{grid-template-columns:repeat(2,1fr)}
- .resgrid .mentalbox{flex-wrap:wrap}.resgrid .mentalbox>div{flex:1 1 30%}
- .trow{grid-template-columns:2em 1fr auto}.trow .td{display:none}
- .hud .chip{white-space:nowrap}.stars{font-size:3rem}
-}
+.tscroll{overflow-x:auto;max-width:100%}
 /* top 5 */
 .upper,.upper .btn{text-transform:uppercase;letter-spacing:.03em}
 .resgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:6px}
@@ -384,6 +357,42 @@ input[type=text]{padding:.45em .7em;border-radius:12px;border:2px solid var(--li
 .fitem input{width:100%;font-size:.85rem}
 .fitem .row{justify-content:space-between}
 .hector{border:3px dashed var(--acc)!important}
+/* celular y tablet */
+.play{height:100dvh}
+@media (max-width:900px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.statc{padding:12px;gap:10px;min-width:0}.statc>div{min-width:0}.statc small{overflow-wrap:anywhere}
+ .abar{grid-template-columns:1fr;gap:4px}
+ .wrap{padding:12px 14px 40px}
+}
+@media (max-width:700px){
+ .hname{display:none}
+ .plabel{display:none}.hud .btn.small{padding:.45em .6em}
+ .hud{margin:6px 6px 4px;padding:6px 8px}.hud-r{gap:6px}.hud .chip{padding:.25em .6em}
+ .stage{margin:6px;padding:6px;gap:12px}
+ .rain{flex-direction:column}.side{width:100%;flex-direction:row;align-items:center}.side .lives{min-width:3.5em}.numpad{flex:1;grid-template-columns:repeat(6,1fr);gap:6px}.npdisp{grid-column:1/-1}.np{font-size:1.2rem;padding:.3em 0}
+ .vs{flex-wrap:nowrap;gap:8px;width:100%;justify-content:center}.expr{font-size:1.6rem;min-width:0;flex:1;max-width:46%;padding:.5em .3em}.vsx{font-size:1.1rem}
+ .mopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.mopts .opt{min-width:0;font-size:.95rem;padding:.7em .2em}
+ .days{gap:3px;padding:10px 6px}.days .d{font-size:.62rem}.days .mm{display:none}
+ .gtab td,.gtab th{padding:.4em .5em;font-size:.85rem}
+ .abar{grid-template-columns:minmax(0,1fr) auto}.abar .bg{grid-column:1/-1;order:3;width:100%;min-width:0}
+ .stile{font-size:1.4rem;width:2.9em}.sumgrid{gap:8px}.target{font-size:1.8rem}
+ .word{font-size:2.6rem;padding:.25em .5em}.wordm{font-size:2.2rem}
+ .wgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wbtn{font-size:.95rem;padding:.55em .2em;white-space:normal}
+ .paper{min-width:0;width:100%;columns:2;column-gap:16px;padding:12px 16px}
+ .srow{flex-wrap:wrap;justify-content:center;row-gap:14px;padding:16px 10px}.sslot{font-size:1.4rem;margin:0 8px}.sslot:not(:first-child)::before{width:16px}
+ .rotrow{gap:16px}.rotbox{width:min(34vh,42vw)}
+ .ptitle{font-size:1.8rem}.pav{width:5rem;height:5rem;font-size:2.7rem}.pgrid{gap:16px}
+ .avgrid{grid-template-columns:repeat(5,1fr)}
+ .yn{gap:14px}.yn .btn{min-width:5.5em;font-size:1.25rem}
+ .opt{min-width:5em;font-size:1.15rem}.opt.huge{font-size:1.4rem;min-width:6em}
+ .bin{min-width:7em;font-size:1.05rem}
+ .hero{padding:18px}.hero .btn{width:100%}
+ .menu{grid-template-columns:repeat(2,1fr)}
+ .resgrid{grid-template-columns:minmax(0,1fr)}.res .card{padding:16px 12px}.bigscore{font-size:2rem}
+ .resgrid .mentalbox{flex-wrap:wrap}.resgrid .mentalbox>div{flex:1 1 30%}
+ .trow{grid-template-columns:2em 1fr auto}.trow .td{display:none}
+ .hud .chip{white-space:nowrap}.stars{font-size:3rem}
+}
 </style>
 </head>
 <body>
@@ -411,7 +420,7 @@ const AVATARS=['🌻','🦋','🐱','🐶','🦊','🐼','🦉','🐢','🦁','�
 const PCOLS=['#E8590C','#2563EB','#16A34A','#7C3AED','#DB2777','#0D9488','#CA8A04','#DC2626'];
 function savePerfiles(){try{localStorage.setItem(PKEY,JSON.stringify(PERFILES));}catch(e){}}
 function loadPerfiles(){try{PERFILES=JSON.parse(localStorage.getItem(PKEY))||[];}catch(e){PERFILES=[];}
- if(!PERFILES.length&&localStorage.getItem('jdm_perfil_doris')){let n='Doris Elena';try{n=JSON.parse(localStorage.getItem('jdm_perfil_doris')).name||n;}catch(e){}PERFILES=[{id:'doris',name:n,av:'🌻',col:'#E8590C'}];savePerfiles();}}
+ if(!PERFILES.length&&localStorage.getItem('jdm_perfil_doris')){let n='Doris Elena';try{n=JSON.parse(localStorage.getItem('jdm_perfil_doris')).name||n;}catch(e){}PERFILES=[{id:'doris',name:n,av:'🌻',col:'#E8590C',sx:'f'}];savePerfiles();}}
 const DEF={settings:{theme:'alegre',fs:'grande',font:'legible',music:true,sounds:true,mvol:0.5,svol:0.8,ritmo:'normal',spp:5},name:'',games:{},history:[],days:{},stars:0,trophies:{},records:0,albumShown:0};
 let S;
 function load(){let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);S.settings=Object.assign({},DEF.settings,o.settings||{});if(!S.v){S.v=2;S.settings.font='legible';}if(S.v<3){S.v=3;S.settings.spp=5;}}
@@ -483,7 +492,7 @@ function startGame(g,opts={}){
  const fill=el('div',{class:'tfill'}),bar=el('div',{class:'tbar'+(g.timed?'':' hide')},fill);
  const stage=el('div',{class:'stage'});
  const c={g,level:st.level,slow:S.settings.ritmo==='relajado'?1.4:1,stage,score:0,ok:0,bad:0,extra:{},paused:false,running:true,onKey:null,_t:new Set(),_i:new Set(),_r:0};
- const hud=el('div',{class:'hud'},el('button',{class:'btn small',onclick:()=>pause()},ic('pause'),'Pausa'),el('div',{class:'hud-title'},gtile(g),el('span',{class:'hname'},g.name+'  ·  Nivel '+st.level)),el('div',{class:'hud-r'},g.timed?el('div',{class:'chip'},ic('timer'),timeEl):null,el('div',{class:'chip'},ic('star'),'Puntos: ',scoreEl)));
+ const hud=el('div',{class:'hud'},el('button',{class:'btn small',onclick:()=>pause()},ic('pause'),el('span',{class:'plabel'},'Pausa')),el('div',{class:'hud-title'},gtile(g),el('span',{class:'hname'},g.name+'  ·  Nivel '+st.level)),el('div',{class:'hud-r'},g.timed?el('div',{class:'chip'},ic('timer'),timeEl):null,el('div',{class:'chip'},ic('star'),el('span',{class:'plabel'},'Puntos: '),scoreEl)));
  show(el('div',{class:'play'},hud,bar,stage));
  CUR=c;
  c.after=(ms,fn)=>{const id=setTimeout(()=>{c._t.delete(id);if(c.running)fn();},ms);c._t.add(id);return id;};
@@ -753,7 +762,7 @@ game({id:'mayor',name:'¿Cuál es mayor?',area:'calculo',icon:'⚖️',snd:6,tim
  how:'Verás dos números o cuentas. Indica cuál lado da un resultado MAYOR, o si son IGUALES.',
  keys:'Teclado: ← izquierda, → derecha, ↓ iguales.',
  start(c){const L=c.level;let A,B,lock=false;const le=el('div',{class:'expr'}),ri=el('div',{class:'expr'});
-  const mk=(t,ch)=>el('button',{class:'btn opt',onclick:()=>ans(ch)},t),opts=el('div',{class:'opts'},mk('← Izquierda','L'),mk('= Iguales','E'),mk('Derecha →','R'));
+  const mk=(t,ch)=>el('button',{class:'btn opt',onclick:()=>ans(ch)},t),opts=el('div',{class:'opts mopts'},mk('← Izquierda','L'),mk('= Iguales','E'),mk('Derecha →','R'));
   c.stage.append(el('div',{class:'info'},'¿Qué lado es MAYOR?'),el('div',{class:'vs'},le,el('div',{class:'vsx'},'¿?'),ri),opts);
   const num=()=>{const v=rnd(1,L<=3?20:60);return{t:String(v),v};},side=()=>L<=3?num():L<=6?(Math.random()<.5?num():opFor(L-3)):opFor(L-3);
   const same=v=>{if(v>=2&&Math.random()<.6){const a=rnd(1,v-1);return{t:`${a} + ${v-a}`,v};}const b=rnd(1,9);return{t:`${v+b} − ${b}`,v};};
@@ -851,7 +860,7 @@ game({id:'cuantos',name:'¿Cuántos hay?',area:'atencion',icon:'🔵',snd:6,minN
  start(c){const L=c.level,lo=L<4?3:L<8?5:L<13?7:9,hi=lo+4+Math.floor(L/4),d=Math.max(450,1300-L*45)*c.slow,TR=12;let t=0;
   const info=el('div',{class:'info'}),box=el('div',{class:'dotbox'}),opts=el('div',{class:'opts'});c.stage.append(info,box,opts);
   const COLS=['#E53935','#1E88E5','#43A047','#F5B301','#8E24AA','#FB8C00'];
-  function next(){if(t>=TR)return c.finish();t++;opts.replaceChildren();box.replaceChildren();const n=rnd(lo,hi);info.textContent=`Ronda ${t} de ${TR} · ¡Atenta!`;
+  function next(){if(t>=TR)return c.finish();t++;opts.replaceChildren();box.replaceChildren();const n=rnd(lo,hi);info.textContent=`Ronda ${t} de ${TR} · ¡${gx('Atenta','Atento')}!`;
    c.after(800,()=>{const W=box.clientWidth,H=box.clientHeight,r=Math.min(24,W/20),pts=[];let g=0;while(pts.length<n&&g++<3000){const x=rnd(r,W-r),y=rnd(r,H-r);if(pts.every(p=>(p[0]-x)**2+(p[1]-y)**2>(2.4*r)**2))pts.push([x,y]);}
     const col=L>=10?null:pick(COLS);pts.forEach(p=>box.append(el('div',{class:'dot',style:`left:${p[0]-r}px;top:${p[1]-r}px;width:${2*r}px;height:${2*r}px;background:${col||pick(COLS)}`})));const real=pts.length;
     c.after(d,()=>{box.replaceChildren();info.textContent='¿Cuántos puntos había?';const set=new Set([real]);for(const dd of shuffle([1,-1,2,-2,3]))if(set.size<4&&real+dd>0)set.add(real+dd);
@@ -1108,7 +1117,7 @@ const maxLevel=()=>Math.max(1,...GAMES.map(g=>gs(g.id).level));
 
 const TROFEOS=[
  {id:'t1',i:'🌱',n:'Primer paso',d:'Juega tu primer juego',c:()=>S.history.length>=1},
- {id:'ent1',i:'🏅',n:'¡Entrenada!',d:'Completa tu primer entrenamiento del día',c:()=>trainings()>=1},
+ {id:'ent1',i:'🏅',n:()=>gx('¡Entrenada!','¡Entrenado!'),d:'Completa tu primer entrenamiento del día',c:()=>trainings()>=1},
  {id:'ent10',i:'🎖️',n:'Disciplina',d:'Completa 10 entrenamientos del día',c:()=>trainings()>=10},
  {id:'ent50',i:'🥇',n:'Constancia de oro',d:'Completa 50 entrenamientos del día',c:()=>trainings()>=50},
  {id:'r3',i:'🔥',n:'Tres días seguidos',d:'Juega 3 días seguidos',c:()=>streak()>=3},
@@ -1124,10 +1133,10 @@ const TROFEOS=[
  {id:'n5',i:'📈',n:'Nivel 5',d:'Llega al nivel 5 en algún juego',c:()=>maxLevel()>=5},
  {id:'n10',i:'🚀',n:'Nivel 10',d:'Llega al nivel 10 en algún juego',c:()=>maxLevel()>=10},
  {id:'n15',i:'👑',n:'Nivel 15',d:'Llega al nivel 15 en algún juego',c:()=>maxLevel()>=15},
- {id:'expl',i:'🧭',n:'Exploradora',d:'Juega los '+GAMES.length+' juegos',c:()=>GAMES.every(g=>gs(g.id).plays>0)},
+ {id:'expl',i:'🧭',n:()=>gx('Exploradora','Explorador'),d:'Juega los '+GAMES.length+' juegos',c:()=>GAMES.every(g=>gs(g.id).plays>0)},
  {id:'todo',i:'🌈',n:'Todoterreno',d:'Juega un juego de cada área en un mismo día',c:()=>day().areas.length>=7},
  {id:'rec10',i:'📣',n:'Rompe récords',d:'Supera tu récord 10 veces',c:()=>S.records>=10},
- {id:'mad',i:'🌅',n:'Madrugadora',d:'Juega antes de las 8 de la mañana',c:r=>r&&new Date().getHours()<8},
+ {id:'mad',i:'🌅',n:()=>gx('Madrugadora','Madrugador'),d:'Juega antes de las 8 de la mañana',c:r=>r&&new Date().getHours()<8},
  {id:'mem',i:'🧠',n:'Memoria de oro',d:'Consigue 3 estrellas 10 veces en juegos de memoria',c:()=>GAMES.filter(g=>g.area==='memoria').reduce((a,g)=>a+gs(g.id).s3,0)>=10},
  {id:'foto1',i:'🖼️',n:'Primera lámina',d:'Desbloquea tu primera lámina del álbum',c:()=>laminasUnlocked()>=1},
  {id:'foto50',i:'🦋',n:'Coleccionista',d:'Junta 50 láminas en tu álbum',c:()=>laminasUnlocked()>=50},
@@ -1140,13 +1149,13 @@ function areaScore(a){const v=GAMES.filter(g=>g.area===a).map(g=>gScore(g.id)).f
 function indice(){const v=Object.keys(AREAS).map(areaScore).filter(x=>x>0);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0;}
 const ESCALA=[[0,'Calentando motores','#9AA0AE'],[150,'En marcha','#4CC9F0'],[300,'Despierta','#2EC4B6'],[450,'Ágil','#2BA84A'],[600,'Muy ágil','#F2A100'],[750,'Brillante','#FF6B35'],[900,'Genial','#8E44AD']];
 const nivelMental=v=>{let r=ESCALA[0];for(const e of ESCALA)if(v>=e[0])r=e;return r;};
-function radarSVG(){const ks=Object.keys(AREAS),n=ks.length,R=150,cx=240,cy=200,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)];};
+function radarSVG(){const FZ=innerWidth<600?24:15,ks=Object.keys(AREAS),n=ks.length,R=150,cx=240,cy=200,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)];};
  let h=`<svg viewBox="-90 -5 660 420" style="width:100%;max-width:640px;display:block;margin:0 auto">`;
  for(const r of [.2,.4,.6,.8,1])h+=`<polygon points="${ks.map((k,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="${r===1?3:1.5}"/>`;
  ks.forEach((k,i)=>{const[x,y]=pt(i,1);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/>`;});
  const vals=ks.map(areaScore);h+=`<polygon points="${vals.map((v,i)=>pt(i,Math.max(.03,v/1000)).join(',')).join(' ')}" fill="var(--acc)" fill-opacity=".35" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round"/>`;
  vals.forEach((v,i)=>{const[x,y]=pt(i,Math.max(.03,v/1000));h+=`<circle cx="${x}" cy="${y}" r="7" fill="${AREAS[ks[i]].c}" stroke="#fff" stroke-width="2"/>`;});
- ks.forEach((k,i)=>{const[x,y]=pt(i,1.2),anc=Math.abs(x-cx)<10?'middle':x<cx?'end':'start';h+=`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="15" font-weight="800" fill="var(--ink)">${AREAS[k].i} ${AREAS[k].n}</text><text x="${x}" y="${y+18}" text-anchor="${anc}" font-size="15" font-weight="800" fill="${AREAS[k].c}">${vals[i]}</text>`;});
+ ks.forEach((k,i)=>{const[x,y]=pt(i,1.2),anc=Math.abs(x-cx)<10?'middle':x<cx?'end':'start';h+=`<text x="${x}" y="${y}" text-anchor="${anc}" font-size="${FZ}" font-weight="800" fill="var(--ink)">${AREAS[k].i} ${AREAS[k].n}</text><text x="${x}" y="${y+FZ*1.2}" text-anchor="${anc}" font-size="${FZ}" font-weight="800" fill="${AREAS[k].c}">${vals[i]}</text>`;});
  return h+'</svg>';}
 function lineaIndice(){const ks=Object.keys(S.idx||{}).sort().slice(-30);if(ks.length<2)return el('p',{class:'muted'},'Aquí verás cómo crece tu índice día a día.');
  const vs=ks.map(k=>S.idx[k]),mx=Math.max(100,...vs)*1.1,W=600,H=180,x=i=>20+i*(W-40)/(ks.length-1),y=v=>H-20-v/mx*(H-40);
@@ -1167,7 +1176,9 @@ function finishGame(g,c,opts){const st=gs(g.id),total=c.ok+c.bad,acc=total?c.ok/
  save();resultsScreen(g,c,{stars,acc,prevLevel,level:st.level,record,first,newT,newPh,trDone,aBefore,aAfter,iBefore,iAfter,rank},opts);}
 
 /* ============ pantallas ============ */
-const nm=()=>S.name||(PERFILES.find(p=>p.id===PID)||{}).name||'amiga';
+const nm=()=>S.name||(PERFILES.find(p=>p.id===PID)||{}).name||'';
+const gx=(f,m)=>((PERFILES.find(p=>p.id===PID)||{}).sx==='m'?m:f);
+const tn=t=>typeof t.n==='function'?t.n():t.n;
 function saludo(){const h=new Date().getHours();return h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';}
 const FRASES=['Hoy es un gran día para despertar la mente.','Cada partida es un regalo para tu cerebro.','La práctica de hoy es la agilidad de mañana.','Un ratito de juego, una mente más despierta.','Lo importante es superarte a ti misma.','Paso a paso se llega lejos.'];
 const topbar=(t,back)=>el('div',{class:'topbar'},el('button',{class:'btn',onclick:back},ic('arrow-left'),'Volver'),el('h2',{},t));
@@ -1201,7 +1212,7 @@ function juegos(){show(el('div',{class:'wrap'},topbar(`Todos los juegos (${GAMES
  el('div',{class:'ggrid'},GAMES.filter(g=>g.area===k).map(g=>{const st=gs(g.id);return el('button',{class:'gcard',style:`--a:${a.c}`,onclick:()=>introScreen(g)},gtile(g),el('span',{},el('b',{},g.name),el('small',{},`Nivel ${st.level} · Récord ${st.best} · ${st.plays} ${st.plays===1?'partida':'partidas'}`)));}))])));}
 function introScreen(g,opts={}){const st=gs(g.id),a=AREAS[g.area];let lv=st.level;
  const lvEl=el('b',{class:'lvnum'},String(lv)),pres=el('div',{class:'row'});
- const PRE=[['Fácil',1],['Medio',5],['Difícil',10],['Experta',15]];
+ const PRE=[['Fácil',1],['Medio',5],['Difícil',10],[gx('Experta','Experto'),15]];
  const setL=v=>{lv=clamp(v,1,20);lvEl.textContent=lv;[...pres.children].forEach((b,k)=>b.classList.toggle('sel',PRE[k][1]===lv));};
  PRE.forEach(([t,v])=>pres.append(el('button',{class:'btn small',onclick:()=>setL(v)},t)));
  const start=()=>{if(st.level!==lv){st.level=lv;save();}startGame(g,opts);};
@@ -1232,13 +1243,13 @@ function resultsScreen(g,c,r,opts){const good=['¡Muy bien, '+nm()+'!','¡Excele
   el('div',{class:'bigscore'},c.score+' puntos'),el('div',{class:'muted'},`Aciertos: ${c.ok} · Errores: ${c.bad} · ${Math.round(r.acc*100)}% de acierto`),
   r.record?el('div',{class:'banner'},ic('party-popper'),'¡Nuevo récord personal!'):r.first?el('div',{class:'banner'},ic('sparkles'),'¡Tu primer récord en este juego!'):null,
   md,lvMsg),top5(g,r.rank)),r.trDone?el('div',{class:'banner'},ic('dumbbell'),'¡Completaste el entrenamiento de hoy! +3 estrellas'):null,
-  r.newT.length?[el('h3',{},'¡Nuevos trofeos!'),el('div',{class:'newt'},r.newT.map(t=>el('div',{},t.i+' '+t.n)))]:null,
+  r.newT.length?[el('h3',{},'¡Nuevos trofeos!'),el('div',{class:'newt'},r.newT.map(t=>el('div',{},t.i+' '+tn(t))))]:null,
   ph?el('div',{class:'newphoto'},el('h3',{},'¡Nueva lámina en tu álbum!'+(r.newPh.length>1?` (y ${r.newPh.length-1} más)`:'')),el('img',{src:laminaURL(phi,480),alt:''}),el('div',{class:'muted'},laminaName(phi))):null,
   el('div',{class:'row',style:'margin-top:18px'},btns))));
  if(r.newT.length||ph||r.trDone)setTimeout(SFX.fanfare,500);else if(r.level>r.prevLevel)setTimeout(SFX.up,500);
  screenKey=e=>{if(e.key==='Enter')btns[0].click();};}
 function trofeos(){const got=Object.keys(S.trophies).length;show(el('div',{class:'wrap'},topbar(`Mis trofeos (${got} de ${TROFEOS.length})`,home),
- el('div',{class:'tgrid'},TROFEOS.map(t=>{const has=S.trophies[t.id];return el('div',{class:'card troph'+(has?'':' locked')},el('div',{class:'ti'},t.i),el('b',{},t.n),el('small',{},t.d),has?el('small',{},'Ganado el '+new Date(has).toLocaleDateString('es-PE')):null);}))));}
+ el('div',{class:'tgrid'},TROFEOS.map(t=>{const has=S.trophies[t.id];return el('div',{class:'card troph'+(has?'':' locked')},el('div',{class:'ti'},t.i),el('b',{},tn(t)),el('small',{},t.d),has?el('small',{},'Ganado el '+new Date(has).toLocaleDateString('es-PE')):null);}))));}
 function progreso(){const dk=[];const d=new Date();d.setDate(d.getDate()-13);for(let i=0;i<14;i++){dk.push(dkey(d));d.setDate(d.getDate()+1);}const mx=Math.max(3,...dk.map(k=>(S.days[k]||{}).st||0));
  show(el('div',{class:'wrap'},topbar('Mi progreso',home),
   el('div',{class:'tiles4'},[['Partidas',S.history.length],['Estrellas',S.stars],['Racha',streak()+(streak()===1?' día':' días')],['Trofeos',Object.keys(S.trophies).length+'/'+TROFEOS.length]].map(([a,b])=>el('div',{class:'card statc',style:'justify-content:center;flex-direction:column;gap:2px'},el('b',{},String(b)),el('small',{},a)))),
@@ -1246,11 +1257,11 @@ function progreso(){const dk=[];const d=new Date();d.setDate(d.getDate()-13);for
     el('div',{class:'bigscore',style:`color:${nv[2]}`},'Índice mental: '+iv),el('div',{class:'banner',style:`background:${nv[2]};color:#fff`},nv[1]),
     el('div',{html:radarSVG()}),
     el('div',{class:'escala'},ESCALA.map((e,i)=>el('span',{style:`background:${e[2]}`+(e===nv?';outline:3px solid var(--ink)':'')},e[0]+'+ '+e[1]))),
-    el('p',{class:'muted',style:'font-size:.85rem;max-width:760px;margin:12px auto 0'},'El puntaje va de 0 a 1000 en cada área. Sube cuando dominas niveles más difíciles y mejora tu acierto en ellos. Compara a '+nm()+' consigo misma: no es una prueba médica.'));})(),
+    el('p',{class:'muted',style:'font-size:.85rem;max-width:760px;margin:12px auto 0'},'El puntaje va de 0 a 1000 en cada área. Sube cuando dominas niveles más difíciles y mejora tu acierto en ellos. Solo compara tu avance contigo '+gx('misma','mismo')+': no es una prueba médica.'));})(),
   el('h3',{},'📈 Índice mental en el tiempo'),lineaIndice(),
   el('h3',{},'Nivel promedio por área'),Object.entries(AREAS).map(([k,a])=>{const gl=GAMES.filter(g=>g.area===k),lv=gl.reduce((s,g)=>s+gs(g.id).level,0)/gl.length;return el('div',{class:'abar'},el('b',{},a.i+' '+a.n),el('div',{class:'bg'},el('div',{class:'fg',style:`width:${lv/20*100}%;background:${a.c}`})),el('span',{},'Nivel '+lv.toFixed(1)));}),
-  el('h3',{},'Estrellas de los últimos 14 días'),el('div',{class:'days card'},dk.map(k=>{const v=(S.days[k]||{}).st||0;return el('div',{class:'d'},el('span',{},v?String(v):''),el('i',{style:`height:${v/mx*100}%`}),k.slice(8)+'/'+k.slice(5,7));})),
-  el('h3',{},'Cada juego'),el('table',{class:'gtab card'},el('tr',{},el('th',{},'Juego'),el('th',{},'Nivel'),el('th',{},'Récord'),el('th',{},'Partidas')),GAMES.map(g=>{const s=gs(g.id);return el('tr',{},el('td',{},g.icon+' '+g.name),el('td',{},String(s.level)),el('td',{},String(s.best)),el('td',{},String(s.plays)));}))));}
+  el('h3',{},'Estrellas de los últimos 14 días'),el('div',{class:'days card'},dk.map(k=>{const v=(S.days[k]||{}).st||0;return el('div',{class:'d'},el('span',{},v?String(v):''),el('i',{style:`height:${v/mx*100}%`}),el('span',{},k.slice(8),el('span',{class:'mm'},'/'+k.slice(5,7))));})),
+  el('h3',{},'Cada juego'),el('div',{class:'tscroll'},el('table',{class:'gtab card'},el('tr',{},el('th',{},'Juego'),el('th',{},'Nivel'),el('th',{},'Récord'),el('th',{},'Partidas')),GAMES.map(g=>{const s=gs(g.id);return el('tr',{},el('td',{},g.icon+' '+g.name),el('td',{},String(s.level)),el('td',{},String(s.best)),el('td',{},String(s.plays)));})))));}
 function album(){const un=laminasUnlocked(),spp=S.settings.spp||5;S.albumShown=Math.max(S.albumShown,un);save();
  const falta=spp-(S.stars%spp),shown=Math.min(NLAM,un+8);
  const head=el('div',{class:'albumhead'},el('h1',{style:'margin:0'},'📖 Mi álbum de láminas'),
@@ -1286,7 +1297,7 @@ function ajustes(){const st=S.settings,set=(k,v)=>{st[k]=v;save();applySettings(
    el('div',{class:'setrow'},el('label',{},'Sonidos de los juegos'),seg([[true,'Sí'],[false,'No']],st.sounds,v=>set('sounds',v)),el('span',{},'Volumen'),sv)),
   el('div',{class:'card sec'},el('h3',{},'⏳ Ritmo de los juegos'),el('div',{class:'setrow'},seg([['normal','Normal'],['relajado','Relajado (más tiempo para mirar)']],st.ritmo,v=>set('ritmo',v)))),
   el('div',{class:'card sec'},el('h3',{},'🎚️ Dificultad de todos los juegos'),el('p',{class:'muted'},'Pone todos los juegos en el mismo nivel de una vez. Luego cada juego sube o baja solo según cómo te vaya. También puedes elegir el nivel de cada juego antes de empezarlo. El nivel máximo es 20.'),
-   el('div',{class:'setrow'},[['Fácil',1],['Medio',5],['Difícil',10],['Experta',15]].map(([t,v])=>el('button',{class:'btn',onclick:()=>{GAMES.forEach(g=>gs(g.id).level=v);save();toast('Todos los juegos quedaron en nivel '+v+' ('+t+')');}},t+' · nivel '+v)))),
+   el('div',{class:'setrow'},[['Fácil',1],['Medio',5],['Difícil',10],[gx('Experta','Experto'),15]].map(([t,v])=>el('button',{class:'btn',onclick:()=>{GAMES.forEach(g=>gs(g.id).level=v);save();toast('Todos los juegos quedaron en nivel '+v+' ('+t+')');}},t+' · nivel '+v)))),
   el('div',{class:'card sec'},el('h3',{},'🖼️ Álbum de láminas'),el('p',{class:'muted'},`Hay ${NLAM} láminas: flores, mariposas, paisajes, jardines y el fondo del mar. Cada ${st.spp} estrellas se desbloquea una nueva.`),
    el('div',{class:'setrow'},el('label',{style:'min-width:auto'},'Estrellas por lámina:'),seg([[3,'3'],[5,'5'],[8,'8'],[10,'10'],[15,'15']],st.spp,v=>set('spp',v)),
     el('button',{class:'btn',onclick:()=>{const ids=shuffle([...Array(NLAM).keys()]).slice(0,6);modal(el('div',{},el('h2',{},'Muestra de láminas'),el('div',{class:'album',style:'grid-template-columns:repeat(3,1fr)'},ids.map(k=>el('div',{class:'ph',style:'--r:0deg;cursor:default'},el('div',{class:'im'},el('img',{src:laminaURL(k,320),alt:''})),el('div',{class:'cap'},laminaName(k)))))),[el('button',{class:'btn primary',onclick:()=>{document.querySelector('.overlay').remove();modalKey=null;}},'Cerrar')]);}},ic('eye'),'Ver una muestra'))),
@@ -1316,19 +1327,20 @@ function selectProfile(id){cleanupGame();const p=PERFILES.find(x=>x.id===id);if(
 function perfilesScreen(manage=false){cleanupGame();
  const grid=el('div',{class:'pgrid'},PERFILES.map(p=>el('button',{class:'pcard'+(manage?' edit':''),onclick:()=>manage?editPerfil(p):selectProfile(p.id)},el('span',{class:'pav',style:`background:${p.col}`},p.av,manage?el('span',{class:'pedit'},ic('pen-line')):null),el('b',{},p.name))),
   PERFILES.length<8?el('button',{class:'pcard add',onclick:()=>editPerfil(null)},el('span',{class:'pav addav'},ic('plus')),el('b',{},'Agregar jugador')):null);
- show(el('div',{class:'pscreen'},el('div',{class:'plogo'},ic('brain'),'Juegos de Mamá'),el('h1',{class:'ptitle'},PERFILES.length?(manage?'Administrar jugadores':'¿Quién va a jugar?'):'¡Bienvenido! Crea tu jugador'),grid,
+ show(el('div',{class:'pscreen'},el('div',{class:'plogo'},ic('brain'),'Juegos de Mamá'),el('h1',{class:'ptitle'},PERFILES.length?(manage?'Administrar jugadores':'¿Quién va a jugar?'):'¡Hola! Crea tu jugador'),grid,
   PERFILES.length?el('button',{class:'btn',onclick:()=>perfilesScreen(!manage)},ic(manage?'check':'settings'),manage?'Listo':'Administrar jugadores'):null));
  screenKey=null;}
-function editPerfil(p){const isNew=!p;let av=p?p.av:AVATARS[PERFILES.length%AVATARS.length],col=p?p.col:PCOLS[PERFILES.length%PCOLS.length];
+function editPerfil(p){const isNew=!p;let av=p?p.av:AVATARS[PERFILES.length%AVATARS.length],col=p?p.col:PCOLS[PERFILES.length%PCOLS.length],sx=p&&p.sx?p.sx:'f';
  const name=el('input',{type:'text',value:p?p.name:'',placeholder:'Nombre (por ejemplo: Hectitor)',maxlength:'20',style:'font-size:1.2rem;width:100%;max-width:360px;text-align:center'});
  const prev=el('span',{class:'pav',style:`background:${col}`},av);
  const avs=el('div',{class:'avgrid'},AVATARS.map(a=>{const b=el('button',{class:'avopt'+(a===av?' sel':'')},a);b.onclick=()=>{av=a;prev.textContent=a;[...avs.children].forEach(x=>x.classList.toggle('sel',x===b));};return b;}));
+ const sxr=el('div',{class:'row'},[['f','Ella'],['m','Él']].map(([v,t])=>{const b=el('button',{class:'btn'+(v===sx?' sel primary':'')},t);b.onclick=()=>{sx=v;[...sxr.children].forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('primary',x===b);});};return b;}));
  const cols=el('div',{class:'row'},PCOLS.map(c=>{const b=el('button',{class:'colopt'+(c===col?' sel':''),style:`background:${c}`});b.onclick=()=>{col=c;prev.style.background=c;[...cols.children].forEach(x=>x.classList.toggle('sel',x===b));};return b;}));
  const btns=[el('button',{class:'btn',onclick:()=>close()},'Cancelar'),el('button',{class:'btn primary',onclick:()=>{const n=name.value.trim();if(!n){name.focus();toast('Escribe un nombre');return;}
-   if(isNew){const id='p'+Date.now().toString(36);PERFILES.push({id,name:n,av,col});savePerfiles();close();selectProfile(id);}
-   else{p.name=n;p.av=av;p.col=col;savePerfiles();try{const d=JSON.parse(localStorage.getItem('jdm_perfil_'+p.id)||'null');if(d){d.name=n;localStorage.setItem('jdm_perfil_'+p.id,JSON.stringify(d));}}catch(e){}if(p.id===PID&&S)S.name=n;close();perfilesScreen(true);}}},ic('check'),'Guardar')];
+   if(isNew){const id='p'+Date.now().toString(36);PERFILES.push({id,name:n,av,col,sx});savePerfiles();close();selectProfile(id);}
+   else{p.name=n;p.av=av;p.col=col;p.sx=sx;savePerfiles();try{const d=JSON.parse(localStorage.getItem('jdm_perfil_'+p.id)||'null');if(d){d.name=n;localStorage.setItem('jdm_perfil_'+p.id,JSON.stringify(d));}}catch(e){}if(p.id===PID&&S)S.name=n;close();perfilesScreen(true);}}},ic('check'),'Guardar')];
  if(!isNew)btns.unshift(el('button',{class:'btn no',onclick:()=>{close();const c2=modal(el('div',{},el('h2',{},'¿Eliminar a '+p.name+'?'),el('p',{},'Se borrará todo su progreso en este equipo. Esto no se puede deshacer.')),[el('button',{class:'btn',onclick:()=>c2()},'No, cancelar'),el('button',{class:'btn no',onclick:()=>{c2();PERFILES=PERFILES.filter(x=>x.id!==p.id);savePerfiles();try{localStorage.removeItem('jdm_perfil_'+p.id);}catch(e){}if(PID===p.id)PID=null;perfilesScreen(PERFILES.length>0);}},'Sí, eliminar')]);}},'Eliminar'));
- const close=modal(el('div',{class:'pedit-modal'},el('h2',{},isNew?'Nuevo jugador':'Editar jugador'),prev,el('div',{style:'margin:12px 0'},name),el('h3',{},'Elige un dibujo'),avs,el('h3',{},'Elige un color'),cols),btns);
+ const close=modal(el('div',{class:'pedit-modal'},el('h2',{},isNew?'Nuevo jugador':'Editar jugador'),prev,el('div',{style:'margin:12px 0'},name),el('h3',{},'¿Cómo te hablamos?'),sxr,el('h3',{},'Elige un dibujo'),avs,el('h3',{},'Elige un color'),cols),btns);
  setTimeout(()=>name.focus(),50);modalKey=e=>{if(e.key==='Escape')close();};}
 let _rz;window.addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{if(S)applySettings();},250);});
 (async function(){await DB.open();loadPerfiles();if(PERFILES.length===1)selectProfile(PERFILES[0].id);else perfilesScreen();})();
